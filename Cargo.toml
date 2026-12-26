@@ -1,0 +1,32 @@
+[package]
+name = "nui-neon"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A Unix terminal multiplexer derived from authoritative KDL state and flexible navigation layouts"
+license = "MIT"
+repository = "https://github.com/kindkitchen/nui-neon"
+homepage = "https://github.com/kindkitchen/nui-neon"
+readme = "README.md"
+keywords = ["terminal", "multiplexer", "tui", "kdl", "lua"]
+categories = ["command-line-utilities"]
+include = ["Cargo.toml", "Cargo.lock", "LICENSE", "README.md", "src/**", "tests/**", "plugins/**", "skills/**"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/nui-neon-{ version }/{ name }-{ version }-{ target }.tar.gz"
+pkg-fmt = "tgz"
+bin-dir = "{ bin }"
+
+[dependencies]
+crossterm = { version = "0.29", features = ["serde"] }
+kdl = { version = "6", features = ["v1-fallback"] }
+libc = "0.2"
+mlua = { version = "0.12", features = ["lua54", "vendored", "serde"] }
+nucleo-matcher = "0.3"
+portable-pty = "0.9"
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-segmentation = "1"
+unicode-width = "0.2"
+vt100 = "0.18"
